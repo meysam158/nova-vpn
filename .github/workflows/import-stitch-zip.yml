@@ -1,0 +1,60 @@
+name: Import Stitch design ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  extract-design:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP safely
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+
+          archives = sorted(Path(".").glob("*.zip"))
+          if not archives:
+              raise SystemExit("No ZIP archive found in repository root.")
+
+          target = Path("design")
+          target.mkdir(exist_ok=True)
+
+          for archive in archives:
+              with ZipFile(archive) as z:
+                  for info in z.infolist():
+                      name = info.filename.replace("\\", "/")
+                      if name.startswith("/") or ".." in Path(name).parts:
+                          raise SystemExit(f"Unsafe ZIP path: {name}")
+                      if info.is_dir():
+                          continue
+                      out = target / name
+                      out.parent.mkdir(parents=True, exist_ok=True)
+                      with z.open(info) as src, out.open("wb") as dst:
+                          shutil.copyfileobj(src, dst)
+
+          print("Extracted ZIP archive(s) into design/.")
+          PY
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design/
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+          else
+            git commit -m "Import NOVA VPN Stitch design files"
+            git push
+          fi
