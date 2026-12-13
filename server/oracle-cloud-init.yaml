@@ -1,0 +1,10 @@
+#cloud-config
+package_update: true
+packages:
+  - wireguard
+  - iptables
+  - curl
+  - qrencode
+runcmd:
+  - [bash, -lc, "curl -fsSL https://raw.githubusercontent.com/meysam158/nova-vpn/main/server/setup-wireguard.sh -o /root/setup-wireguard.sh"]
+  - [bash, -lc, "chmod 700 /root/setup-wireguard.sh && /root/setup-wireguard.sh"]
