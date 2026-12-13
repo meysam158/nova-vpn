@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Plans — NOVA VPN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D6BFF',
+        'cyan-accent': '#06B6D4',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0053D4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D6BFF',
+        'light-on-primary-container': '#FFFEFF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#A53A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CE4A01',
+        'light-on-tertiary-container': '#FFFEFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#151B2B',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D4D9EF',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FD',
+        'light-surface-container-highest': '#DDE2F8',
+        'light-on-surface': '#151B2B',
+        'light-surface-variant': '#DEE2F4',
+        'light-on-surface-variant': '#424655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C2C6D8',
+        'light-inverse-surface': '#2A3040',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#B3C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#1D6BFF',
+        'dark-on-primary-container': '#FFFEFF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#CE4A01',
+        'dark-on-tertiary-container': '#FFFEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1322',
+        'dark-on-background': '#DDE2F8',
+        'dark-surface': '#0D1322',
+        'dark-surface-dim': '#0D1322',
+        'dark-surface-bright': '#33394A',
+        'dark-surface-container-lowest': '#080E1D',
+        'dark-surface-container-low': '#151B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#242A3A',
+        'dark-surface-container-highest': '#2F3445',
+        'dark-on-surface': '#DDE2F8',
+        'dark-surface-variant': '#424655',
+        'dark-on-surface-variant': '#C2C6D8',
+        'dark-outline': '#8C90A1',
+        'dark-outline-variant': '#424655',
+        'dark-inverse-surface': '#DDE2F8',
+        'dark-inverse-on-surface': '#2A3040',
+        'dark-inverse-primary': '#0054D7',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'pulse-ring': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'pulse-ring': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'pulse-ring': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[390px] mx-auto pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Header -->
+    <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-outline-variant/25 dark:border-dark-outline-variant/25 flex items-center justify-between">
+      <a href="../account/AccountProfile.html" aria-label="Back to Account" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">NOVA Plans</h1>
+      <div class="w-9"></div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Choose your protection</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="body-md">
+          Managed via Google Play Billing with instant multi-device sync.
+        </p>
+      </div>
+
+      <!-- Plan Tiers -->
+      <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Subscription Tier">
+        <!-- Annual Premium -->
+        <button type="button" role="radio" aria-checked="true" data-price="4.99" class="plan-card w-full text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-primary-container dark:border-dark-secondary p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Annual Premium</span>
+              <span class="shrink-0 whitespace-nowrap px-gutter-sm py-0.5 rounded-sm bg-success text-on-success font-label text-label-md" data-design-text-token="label-md">Save 58%</span>
+            </div>
+            <span class="font-mono text-mono-lg text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="mono-lg">$4.99<span class="text-body-sm">/mo</span></span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Billed $59.88 yearly · 10 devices · Priority US/EU servers · Zero ads.
+          </p>
+        </button>
+
+        <!-- Monthly Premium -->
+        <button type="button" role="radio" aria-checked="false" data-price="11.99" class="plan-card w-full text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Monthly Premium</span>
+            <span class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">$11.99<span class="text-body-sm">/mo</span></span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Cancel anytime · Unlimited bandwidth · 10 devices · Priority servers.
+          </p>
+        </button>
+
+        <!-- Free Plan -->
+        <button type="button" role="radio" aria-checked="false" data-price="0.00" class="plan-card w-full text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Free Plan</span>
+            <span class="font-mono text-mono-lg text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-lg">$0.00</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            1 device · 3 standard locations · No ads · Standard speed.
+          </p>
+        </button>
+      </div>
+
+      <!-- Dedicated US IP Add-on -->
+      <label class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 cursor-pointer">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Dedicated US IP Add-on</span>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="mono-sm">+$3.99/mo</span>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Reserved static IPv4 in your chosen US hub.</span>
+        </div>
+        <button id="ip-addon-toggle" type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change">
+          <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary-container dark:bg-dark-on-primary-container transition-transform duration-state-change"></span>
+        </button>
+      </label>
+
+      <!-- Feature Comparison -->
+      <section class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">PREMIUM INCLUDES</h3>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
+            <span data-design-text-token="body-md">Unlimited high-speed bandwidth</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
+            <span data-design-text-token="body-md">Up to 10 simultaneous devices</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
+            <span data-design-text-token="body-md">Priority 10 Gbps WireGuard servers</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
+            <span data-design-text-token="body-md">Zero advertisements &amp; zero trackers</span>
+          </li>
+        </ul>
+      </section>
+
+      <button id="subscribe-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-lg rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label">
+        <span id="subscribe-label" data-design-text-token="label-lg">Continue · $8.98/mo</span>
+      </button>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      try { if (localStorage.getItem('nova-theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+      let basePrice = 4.99;
+      let addon = true;
+      const cards = document.querySelectorAll('.plan-card');
+      const addonBtn = document.getElementById('ip-addon-toggle');
+      const subLabel = document.getElementById('subscribe-label');
+
+      function updateTotal() {
+        const total = (basePrice + (addon && basePrice > 0 ? 3.99 : 0)).toFixed(2);
+        subLabel.textContent = basePrice === 0 ? 'Switch to Free Plan' : `Continue · $${total}/mo`;
+      }
+
+      cards.forEach(card => card.addEventListener('click', () => {
+        basePrice = parseFloat(card.dataset.price);
+        cards.forEach(c => {
+          c.setAttribute('aria-checked', String(c === card));
+          c.className = c === card
+            ? 'plan-card w-full text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-primary-container dark:border-dark-secondary p-gutter-lg flex flex-col gap-gutter-sm'
+            : 'plan-card w-full text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-sm';
+        });
+        updateTotal();
+      }));
+
+      addonBtn.addEventListener('click', () => {
+        addon = !addon;
+        addonBtn.setAttribute('aria-checked', String(addon));
+        addonBtn.classList.toggle('bg-light-primary-container', addon);
+        addonBtn.classList.toggle('dark:bg-dark-primary-container', addon);
+        addonBtn.classList.toggle('bg-light-surface-container-highest', !addon);
+        addonBtn.classList.toggle('dark:bg-dark-surface-container-highest', !addon);
+        const thumb = addonBtn.querySelector('span');
+        thumb.classList.toggle('translate-x-6', addon);
+        thumb.classList.toggle('translate-x-1', !addon);
+        updateTotal();
+      });
+    })();
+  </script>
+
+
+</body></html>

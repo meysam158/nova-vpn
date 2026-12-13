@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Settings — NOVA VPN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D6BFF',
+        'cyan-accent': '#06B6D4',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0053D4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D6BFF',
+        'light-on-primary-container': '#FFFEFF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#A53A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CE4A01',
+        'light-on-tertiary-container': '#FFFEFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#151B2B',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D4D9EF',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FD',
+        'light-surface-container-highest': '#DDE2F8',
+        'light-on-surface': '#151B2B',
+        'light-surface-variant': '#DEE2F4',
+        'light-on-surface-variant': '#424655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C2C6D8',
+        'light-inverse-surface': '#2A3040',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#B3C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#1D6BFF',
+        'dark-on-primary-container': '#FFFEFF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#CE4A01',
+        'dark-on-tertiary-container': '#FFFEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1322',
+        'dark-on-background': '#DDE2F8',
+        'dark-surface': '#0D1322',
+        'dark-surface-dim': '#0D1322',
+        'dark-surface-bright': '#33394A',
+        'dark-surface-container-lowest': '#080E1D',
+        'dark-surface-container-low': '#151B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#242A3A',
+        'dark-surface-container-highest': '#2F3445',
+        'dark-on-surface': '#DDE2F8',
+        'dark-surface-variant': '#424655',
+        'dark-on-surface-variant': '#C2C6D8',
+        'dark-outline': '#8C90A1',
+        'dark-outline-variant': '#424655',
+        'dark-inverse-surface': '#DDE2F8',
+        'dark-inverse-on-surface': '#2A3040',
+        'dark-inverse-primary': '#0054D7',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'pulse-ring': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'pulse-ring': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'pulse-ring': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[390px] mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared App Shell Header -->
+    <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-outline-variant/25 dark:border-dark-outline-variant/25 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center text-light-on-primary-container dark:text-dark-on-primary-container">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">shield_lock</span>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">NOVA VPN</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../subscription/SubscriptionPlans.html" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container/20 dark:bg-dark-secondary-container/20 text-light-secondary dark:text-dark-secondary border border-light-secondary/30 dark:border-dark-secondary/30 font-label text-label-md" data-design-text-token="label-md">PRO</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" id="theme-icon">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Security Shield</h1>
+        <a href="../protocols/ProtocolSettings.html" class="font-label text-label-md text-light-primary dark:text-dark-secondary" data-design-text-token="label-md">Protocols</a>
+      </div>
+
+      <!-- Connection Encryption Info -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/90 border border-light-primary-container/40 dark:border-dark-secondary/40 p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary" data-design-text-token="label-md">ACTIVE ENCRYPTION</span>
+          <span class="px-gutter-sm py-0.5 rounded-sm bg-success text-on-success font-label text-label-md" data-design-text-token="label-md">Verified</span>
+        </div>
+        <p class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">ChaCha20-Poly1305 · Curve25519</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Routed via Android VpnService kernel interface with hardware Keystore key isolation.
+        </p>
+      </article>
+
+      <!-- Core Protection Toggles -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">TUNNEL &amp; LEAK PROTECTION</h2>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Kill Switch</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Enforces Android block-connections-without-VPN policy if tunnel drops.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary-container dark:bg-dark-on-primary-container transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">DNS Leak Protection</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Forces all DNS queries through NOVA&#39;s encrypted recursive resolvers.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary-container dark:bg-dark-on-primary-container transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">IPv6 Leak Protection</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Drops unencapsulated IPv6 routes at the VpnService Builder layer.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary-container dark:bg-dark-on-primary-container transition-transform duration-state-change"></span>
+          </button>
+        </label>
+      </section>
+
+      <!-- Network Automation -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">AUTOMATION &amp; DNS</h2>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Auto-Connect</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Start tunnel automatically on Android boot and mobile data.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary-container dark:bg-dark-on-primary-container transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Wi-Fi Protection</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Auto-shield when joining untrusted public hotspots.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary-container dark:bg-dark-on-primary-container transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Secure DNS (DoH)</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">NOVA Zero-Log Resolver · 10.64.0.1</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary-container dark:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary-container dark:bg-dark-on-primary-container transition-transform duration-state-change"></span>
+          </button>
+        </label>
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-md border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="../home/HomeDashboard.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="../servers/ServerSelection.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">public</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Servers</span>
+      </a>
+      <a href="../security/SecuritySettings.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-light-primary dark:text-dark-secondary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">security</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Security</span>
+      </a>
+      <a href="../account/AccountProfile.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Account</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function() {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      try { if (localStorage.getItem('nova-theme') === 'light') { root.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; } } catch (e) {}
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('nova-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      document.querySelectorAll('.switch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const on = btn.getAttribute('aria-checked') === 'true';
+          btn.setAttribute('aria-checked', String(!on));
+          btn.classList.toggle('bg-light-primary-container', !on);
+          btn.classList.toggle('dark:bg-dark-primary-container', !on);
+          btn.classList.toggle('bg-light-surface-container-highest', on);
+          btn.classList.toggle('dark:bg-dark-surface-container-highest', on);
+          const thumb = btn.querySelector('span');
+          thumb.classList.toggle('translate-x-6', !on);
+          thumb.classList.toggle('translate-x-1', on);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

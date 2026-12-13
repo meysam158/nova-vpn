@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — NOVA VPN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1D6BFF',
+        'cyan-accent': '#06B6D4',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0053D4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D6BFF',
+        'light-on-primary-container': '#FFFEFF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#A53A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CE4A01',
+        'light-on-tertiary-container': '#FFFEFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#151B2B',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D4D9EF',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FD',
+        'light-surface-container-highest': '#DDE2F8',
+        'light-on-surface': '#151B2B',
+        'light-surface-variant': '#DEE2F4',
+        'light-on-surface-variant': '#424655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C2C6D8',
+        'light-inverse-surface': '#2A3040',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#B3C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#1D6BFF',
+        'dark-on-primary-container': '#FFFEFF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#CE4A01',
+        'dark-on-tertiary-container': '#FFFEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1322',
+        'dark-on-background': '#DDE2F8',
+        'dark-surface': '#0D1322',
+        'dark-surface-dim': '#0D1322',
+        'dark-surface-bright': '#33394A',
+        'dark-surface-container-lowest': '#080E1D',
+        'dark-surface-container-low': '#151B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#242A3A',
+        'dark-surface-container-highest': '#2F3445',
+        'dark-on-surface': '#DDE2F8',
+        'dark-surface-variant': '#424655',
+        'dark-on-surface-variant': '#C2C6D8',
+        'dark-outline': '#8C90A1',
+        'dark-outline-variant': '#424655',
+        'dark-inverse-surface': '#DDE2F8',
+        'dark-inverse-on-surface': '#2A3040',
+        'dark-inverse-primary': '#0054D7',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'pulse-ring': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'pulse-ring': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'pulse-ring': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes novaPulse {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.12); opacity: 0.15; }
+    }
+    .nova-pulse-ring { animation: novaPulse 2400ms ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .nova-pulse-ring { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[390px] mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared App Shell Header -->
+    <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-outline-variant/25 dark:border-dark-outline-variant/25 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center text-light-on-primary-container dark:text-dark-on-primary-container">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">shield_lock</span>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">NOVA VPN</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../subscription/SubscriptionPlans.html" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container/20 dark:bg-dark-secondary-container/20 text-light-secondary dark:text-dark-secondary border border-light-secondary/30 dark:border-dark-secondary/30 font-label text-label-md" data-design-text-token="label-md">PRO</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" id="theme-icon">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Status Pill & Public IP Banner -->
+      <section class="flex flex-col items-center gap-gutter-sm text-center">
+        <span id="status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label">
+          <span class="material-symbols-outlined text-[16px]" id="status-icon" style="font-variation-settings: &#39;FILL&#39; 1;">verified_user</span>
+          <span id="status-text" class="font-label text-label-md" data-design-text-token="label-md">PROTECTED · WIREGUARD</span>
+        </span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Public IP:</span>
+          <span id="public-ip" class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="mono-md">198.51.100.42</span>
+          <span id="static-tag" class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">STATIC</span>
+        </div>
+      </section>
+
+      <!-- Central Connect / Disconnect Orb -->
+      <section class="flex flex-col items-center justify-center py-gutter-md gap-gutter-md">
+        <div class="relative flex items-center justify-center w-52 h-52">
+          <!-- Animated concentric rings -->
+          <div id="pulse-ring-outer" class="nova-pulse-ring absolute inset-0 rounded-full border-2 border-light-secondary/40 dark:border-dark-secondary/40 bg-light-primary-container/10 dark:bg-dark-primary-container/15"></div>
+          <div id="pulse-ring-inner" class="absolute inset-4 rounded-full border border-light-primary-container/50 dark:border-dark-secondary/50"></div>
+
+          <button id="connect-btn" type="button" aria-pressed="true" class="relative z-10 w-36 h-36 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex flex-col items-center justify-center gap-gutter-xs border-4 border-light-surface-container-lowest/40 dark:border-dark-surface-container-lowest/50 active:scale-[0.96] transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[36px]" id="connect-icon">power_settings_new</span>
+            <span id="connect-label" class="font-label text-label-lg" data-design-text-token="label-lg">Disconnect</span>
+          </button>
+        </div>
+
+        <!-- Connection Timer -->
+        <div class="flex flex-col items-center gap-0.5">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Session Duration</span>
+          <span id="session-timer" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">02:14:39</span>
+        </div>
+      </section>
+
+      <!-- Live Speed & Data Transferred -->
+      <section class="grid grid-cols-3 gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/90 backdrop-blur-md border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs text-light-secondary dark:text-dark-secondary">
+            <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Down</span>
+          </div>
+          <span id="down-speed" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">142.8</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Mbps</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/90 backdrop-blur-md border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Up</span>
+          </div>
+          <span id="up-speed" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">48.2</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Mbps</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low/90 backdrop-blur-md border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]">swap_vert</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Data</span>
+          </div>
+          <span id="data-used" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">3.42</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">GB total</span>
+        </article>
+      </section>
+
+      <!-- Current Server & Quick Server Selection -->
+      <section class="flex flex-col gap-gutter-sm">
+        <a href="../servers/ServerSelection.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-light-primary-container/15 dark:bg-dark-primary-container/25 border border-light-primary-container/30 dark:border-dark-primary/30 flex items-center justify-center font-mono text-mono-md text-light-primary dark:text-dark-primary">
+              US
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Ashburn, Virginia</span>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container/20 dark:bg-dark-secondary-container/20 text-light-secondary dark:text-dark-secondary font-label text-label-md" data-design-text-token="label-md">Dedicated</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11 ms · 14% load · US East</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant">chevron_right</span>
+        </a>
+
+        <!-- Smart Connect & Quick US Hubs -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="smart-connect-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Smart Connect</span>
+          </button>
+
+          <a href="../dedicated-ip/DedicatedIpManagement.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">dns</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Static IP</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-md border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="../home/HomeDashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-light-primary dark:text-dark-secondary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="../servers/ServerSelection.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">public</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Servers</span>
+      </a>
+      <a href="../security/SecuritySettings.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">security</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Security</span>
+      </a>
+      <a href="../account/AccountProfile.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Account</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function() {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      try {
+        if (localStorage.getItem('nova-theme') === 'light') { root.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; }
+      } catch (e) {}
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('nova-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      let connected = true;
+      let seconds = 2 * 3600 + 14 * 60 + 39;
+      const connectBtn = document.getElementById('connect-btn');
+      const connectLabel = document.getElementById('connect-label');
+      const statusBadge = document.getElementById('status-badge');
+      const statusText = document.getElementById('status-text');
+      const statusIcon = document.getElementById('status-icon');
+      const publicIp = document.getElementById('public-ip');
+      const staticTag = document.getElementById('static-tag');
+      const timerEl = document.getElementById('session-timer');
+      const pulseOuter = document.getElementById('pulse-ring-outer');
+      const downEl = document.getElementById('down-speed');
+      const upEl = document.getElementById('up-speed');
+
+      function updateUI() {
+        if (connected) {
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label';
+          statusIcon.textContent = 'verified_user';
+          statusText.textContent = 'PROTECTED · WIREGUARD';
+          publicIp.textContent = '198.51.100.42';
+          staticTag.hidden = false;
+          connectLabel.textContent = 'Disconnect';
+          connectBtn.className = 'relative z-10 w-36 h-36 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex flex-col items-center justify-center gap-gutter-xs border-4 border-light-surface-container-lowest/40 dark:border-dark-surface-container-lowest/50 active:scale-[0.96] transition-transform duration-state-change';
+          pulseOuter.hidden = false;
+          downEl.textContent = '142.8';
+          upEl.textContent = '48.2';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label';
+          statusIcon.textContent = 'gpp_bad';
+          statusText.textContent = 'UNPROTECTED · ISP DIRECT';
+          publicIp.textContent = '73.162.44.19';
+          staticTag.hidden = true;
+          connectLabel.textContent = 'Connect';
+          connectBtn.className = 'relative z-10 w-36 h-36 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex flex-col items-center justify-center gap-gutter-xs border-4 border-light-outline-variant dark:border-dark-outline-variant active:scale-[0.96] transition-transform duration-state-change';
+          pulseOuter.hidden = true;
+          downEl.textContent = '0.0';
+          upEl.textContent = '0.0';
+          timerEl.textContent = '00:00:00';
+        }
+      }
+
+      connectBtn.addEventListener('click', () => {
+        connected = !connected;
+        if (connected) seconds = 0;
+        updateUI();
+      });
+
+      document.getElementById('smart-connect-btn').addEventListener('click', () => {
+        connected = true;
+        seconds = 0;
+        updateUI();
+      });
+
+      const SERVER_REGISTRY = {
+        'us-iad': { code: 'US', city: 'Ashburn, Virginia', meta: '11 ms · 14% load · United States', dedicated: true, ip: '198.51.100.42' },
+        'us-nyc': { code: 'US', city: 'New York', meta: '14 ms · 22% load · United States', dedicated: true, ip: '198.51.100.18' },
+        'us-lax': { code: 'US', city: 'Los Angeles', meta: '38 ms · 31% load · United States', dedicated: false, ip: '198.51.100.88' },
+        'us-ord': { code: 'US', city: 'Chicago', meta: '21 ms · 19% load · United States', dedicated: false, ip: '192.0.2.74' },
+        'us-mia': { code: 'US', city: 'Miami', meta: '26 ms · 28% load · United States', dedicated: false, ip: '192.0.2.91' },
+        'us-dfw': { code: 'US', city: 'Dallas', meta: '29 ms · 16% load · United States', dedicated: false, ip: '192.0.2.104' },
+        'us-sea': { code: 'US', city: 'Seattle', meta: '44 ms · 12% load · United States', dedicated: false, ip: '192.0.2.119' },
+        'de-fra': { code: 'DE', city: 'Frankfurt', meta: '81 ms · 27% load · Germany', dedicated: false, ip: '203.0.113.9' },
+        'gb-lon': { code: 'GB', city: 'London', meta: '72 ms · 35% load · United Kingdom', dedicated: false, ip: '203.0.113.44' },
+        'nl-ams': { code: 'NL', city: 'Amsterdam', meta: '76 ms · 24% load · Netherlands', dedicated: false, ip: '203.0.113.62' },
+        'jp-tyo': { code: 'JP', city: 'Tokyo', meta: '118 ms · 41% load · Japan', dedicated: false, ip: '203.0.113.118' }
+      };
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const srv = SERVER_REGISTRY[params.get('server')];
+        if (srv) {
+          const card = document.querySelector('a[href="../servers/ServerSelection.html"]');
+          if (card) {
+            card.querySelector('.font-mono.text-mono-md').textContent = srv.code;
+            card.querySelector('.font-title').textContent = srv.city;
+            card.querySelector('.font-mono.text-mono-sm').textContent = srv.meta;
+            const dedBadge = card.querySelector('.bg-light-secondary-container\\/20');
+            if (dedBadge) dedBadge.hidden = !srv.dedicated;
+          }
+          publicIp.dataset.vpnIp = srv.ip;
+          publicIp.dataset.hasStatic = String(srv.dedicated);
+          publicIp.textContent = srv.ip;
+          staticTag.hidden = !srv.dedicated;
+        }
+      } catch (e) {}
+
+      setInterval(() => {
+        if (!connected) return;
+        seconds++;
+        const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        timerEl.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    })();
+  </script>
+
+
+</body></html>
